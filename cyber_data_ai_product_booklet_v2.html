@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cyber Cloud, Data & AI Product Owner Handbook</title>
+<style>
+:root{
+  --bg:#e9edf3; --paper:#fff; --ink:#162033; --muted:#5d6b82; --line:#d8e0ea;
+  --accent:#2459d3; --accent2:#0f766e; --soft:#eef4ff; --soft2:#edf9f7;
+  --warn:#8b5a00; --warnbg:#fff6df; --danger:#9d2f2f; --dangerbg:#fff0f0;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.52}
+.app{display:grid;grid-template-columns:310px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:#101827;color:white;padding:24px 18px 30px}
+.brand{font-size:20px;font-weight:800;margin:0}.subtitle{font-size:12px;color:#aebbd0;margin:8px 0 18px}
+nav a{display:block;color:#dce5f6;text-decoration:none;padding:7px 10px;border-radius:8px;font-size:12.5px;margin:2px 0}
+nav a:hover{background:#1f2a3d}.section{color:#7788a7;text-transform:uppercase;letter-spacing:.09em;font-size:10px;font-weight:800;margin:16px 8px 5px}
+main{padding:28px}.page{max-width:1100px;min-height:calc(100vh - 56px);margin:0 auto 28px;background:var(--paper);padding:48px 56px;box-shadow:0 10px 28px rgba(15,23,42,.08);border-radius:16px;page-break-after:always}
+.cover{display:flex;flex-direction:column;justify-content:center}.kicker{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+h1{font-size:34px;line-height:1.08;margin:9px 0 14px}h2{font-size:22px;margin-top:30px;border-bottom:1px solid var(--line);padding-bottom:7px}h3{font-size:16px;margin:0 0 8px}
+p{margin:8px 0 11px}ul,ol{padding-left:22px}li{margin:4px 0}
+.hero{font-size:18px;color:var(--muted);max-width:800px}.small{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:11px;padding:15px;background:#fbfcfe}.card p:last-child,.card ul:last-child{margin-bottom:0}
+.callout{border-left:4px solid var(--accent);background:var(--soft);padding:14px 16px;border-radius:8px;margin:16px 0}.good{border-color:var(--accent2);background:var(--soft2)}.warn{border-color:var(--warn);background:var(--warnbg)}.danger{border-color:var(--danger);background:var(--dangerbg)}
+.flow{font-weight:800;color:#263650;background:#f5f7fb;border:1px solid var(--line);padding:11px 13px;border-radius:9px;text-align:center}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#edf1f6;color:#344158;font-size:11px;font-weight:700;margin:2px 4px 2px 0}
+table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:12px}th,td{border:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left}th{background:#f3f6fa}
+.check li{list-style:none;margin-left:-18px}.check li::before{content:"□ ";font-weight:800;color:var(--accent)}
+.matrix td:first-child{font-weight:700}.owner{font-weight:800;color:var(--accent)}
+.memory{background:#121c31;color:#fff;padding:16px 18px;border-radius:10px;margin-top:18px}.memory strong{color:#9cc0ff}
+.bookpart{font-size:13px;font-weight:800;color:var(--accent2);text-transform:uppercase;letter-spacing:.1em}
+.chapter-summary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.chapter-summary .card{background:#f8fafc}
+.footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:11px;color:var(--muted)}
+@media(max-width:920px){.app{grid-template-columns:1fr}aside{position:relative;height:auto}.page{padding:30px 24px}.grid2,.grid3,.chapter-summary{grid-template-columns:1fr}.cover h1{font-size:38px}}
+@media print{body{background:#fff}.app{display:block}aside{display:none}main{padding:0}.page{box-shadow:none;border-radius:0;margin:0;max-width:none;min-height:auto;padding:16mm 15mm}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand">Cyber Product Handbook</div>
+  <div class="subtitle">Cloud, Data & AI Security Product Owner</div>
+  <nav>
+    <a href="#cover">Cover</a>
+    <div class="section">Part I · Foundations</div>
+    <a href="#role">1. The PO Role</a>
+    <a href="#language">2. Security Language</a>
+    <a href="#foundations">3. Security Foundations</a>
+    <a href="#microsoft">4. Microsoft Security Map</a>
+    <a href="#flows">5. Two Security Flows</a>
+    <div class="section">Part II · Build the Product</div>
+    <a href="#step1">6. Architecture Intent</a>
+    <a href="#step2">7. Discovery</a>
+    <a href="#step3">8. Product Definition</a>
+    <a href="#step4">9. Solution Design</a>
+    <a href="#step5">10. Prioritization</a>
+    <a href="#step6">11. Build</a>
+    <a href="#step7">12. Validate</a>
+    <a href="#step8">13. Deploy & Adopt</a>
+    <div class="section">Part III · Run the Product</div>
+    <a href="#step9">14. Operate / BAU</a>
+    <a href="#step10">15. Measure</a>
+    <a href="#step11">16. Improve / Retire</a>
+    <a href="#decisions">17. Decision Patterns</a>
+    <a href="#raci">18. RACI</a>
+    <div class="section">Part IV · Worked Case</div>
+    <a href="#case">19. Defender End-to-End</a>
+    <div class="section">Part V · Field Guide</div>
+    <a href="#checklist">20. PO Master Checklist</a>
+    <a href="#framework">21. One Framework</a>
+    <a href="#depth">22. What to Learn Deeply</a>
+  </nav>
+</aside>
+<main>
+
+<section class="page cover" id="cover">
+  <div class="kicker">Study handbook · 2026 edition</div>
+  <h1>Cyber Cloud, Data & AI Product Owner Handbook</h1>
+  <p class="hero">A practical guide for turning cybersecurity architecture direction into delivered, adopted, measurable, and continuously improved security capabilities.</p>
+  <div class="callout"><strong>Core idea</strong><br/>You do not need to be the deepest cyber engineer. You need enough security fluency to frame the right problem, challenge trade-offs, prioritize risk reduction, guide delivery, and prove that the capability works.</div>
+  <div><span class="tag">Cloud Security</span><span class="tag">Data Security</span><span class="tag">AI Security</span><span class="tag">Defender</span><span class="tag">Sentinel</span><span class="tag">Entra</span><span class="tag">Purview</span><span class="tag">Product Lifecycle</span></div>
+  <div class="memory"><strong>Remember:</strong> Architecture defines direction. Solution Architecture turns it into a design. Engineering makes it work. Product makes sure the right capability is built, adopted, operated, and improved.</div>
+</section>
+
+<section class="page" id="role">
+  <div class="bookpart">Part I · Foundations</div><div class="kicker">Chapter 1</div><h1>The Product Owner's Place in the System</h1>
+  <p>The role sits between cybersecurity intent and operational reality. The PO is accountable for the capability lifecycle, not for personally designing every control.</p>
+  <table class="matrix"><tr><th>Role</th><th>Primary question</th><th>Typical accountability</th></tr>
+  <tr><td>Enterprise Architect</td><td>What should the enterprise standardize on?</td><td>Strategy, standards, target architecture, governance, technology direction.</td></tr>
+  <tr><td>Solution Architect</td><td>How should this capability work technically?</td><td>Solution design, integration patterns, control design, technical trade-offs.</td></tr>
+  <tr><td>Product Manager / PO</td><td>What capability are we building, for whom, in what order, and how will we know it works?</td><td>Outcomes, roadmap, prioritization, lifecycle, stakeholders, adoption, metrics.</td></tr>
+  <tr><td>SME Engineer</td><td>How do we implement and operate it reliably?</td><td>Build, configuration, automation, support, tuning, technical procedures.</td></tr>
+  <tr><td>SOC / SecOps</td><td>What threats need investigation and response?</td><td>Detection, triage, investigation, containment, response.</td></tr>
+  <tr><td>Platform / Workload Owner</td><td>What must we remediate in the assets we own?</td><td>Fixing posture, vulnerabilities, configuration issues, operational changes.</td></tr>
+  <tr><td>GRC / Risk</td><td>What can be accepted, escalated, evidenced, or challenged?</td><td>Risk acceptance, exceptions, compliance evidence, control oversight.</td></tr></table>
+  <div class="callout good"><strong>PO boundary:</strong> you should understand the architect's reasoning and the engineer's implementation enough to make product decisions—but avoid becoming the default solution architect or delivery coordinator.</div>
+  <div class="memory"><strong>Interview sentence:</strong> “My role is to translate cyber architecture into a prioritized capability roadmap, orchestrate implementation through the engineering team, and own adoption, operational effectiveness, and measurable risk reduction.”</div>
+</section>
+
+<section class="page" id="language">
+  <div class="bookpart">Part I · Foundations</div><div class="kicker">Chapter 2</div><h1>Security Language for Product People</h1>
+  <div class="grid2">
+    <div class="card"><h3>Threat</h3><p>Something capable of causing harm: attacker, malware, insider, misconfiguration exploitation.</p></div>
+    <div class="card"><h3>Vulnerability</h3><p>A weakness that could be exploited, such as outdated software or insecure configuration.</p></div>
+    <div class="card"><h3>Exposure</h3><p>The practical condition that makes harm possible or more likely, such as internet-facing access to a vulnerable service.</p></div>
+    <div class="card"><h3>Risk</h3><p>The potential impact and likelihood of harm to the organization. Risk provides business context to technical findings.</p></div>
+    <div class="card"><h3>Control</h3><p>A safeguard that prevents, detects, limits, or responds to risk.</p></div>
+    <div class="card"><h3>Posture</h3><p>The current state of security configuration and control effectiveness across assets.</p></div>
+    <div class="card"><h3>Alert / Incident</h3><p>An alert signals suspicious activity. An incident groups evidence requiring investigation and response.</p></div>
+    <div class="card"><h3>Exception / Residual Risk</h3><p>An exception permits deviation from a control. Residual risk is what remains after controls and mitigations.</p></div>
+    <div class="card"><h3>Compensating Control</h3><p>An alternative safeguard used when the preferred control cannot yet be implemented.</p></div>
+    <div class="card"><h3>Attack Surface</h3><p>The assets, identities, interfaces, and paths an attacker could potentially use.</p></div>
+  </div>
+  <div class="memory"><strong>Product translation:</strong> Findings are data. Risk is prioritization context. Controls are the product mechanisms. Remediation is the outcome-producing workflow.</div>
+</section>
+
+<section class="page" id="foundations">
+  <div class="bookpart">Part I · Foundations</div><div class="kicker">Chapter 3 · SC-900 foundations</div><h1>Security Principles the PO Must Understand</h1>
+  <div class="grid2">
+    <div class="card"><h3>Shared responsibility</h3><p>Cloud providers secure parts of the platform; customers remain responsible for areas such as identities, data, configuration, workloads, and usage depending on the service model.</p><p class="small"><strong>PO implication:</strong> never assume “Azure secures it” answers who owns the control.</p></div>
+    <div class="card"><h3>Defense in depth</h3><p>Use multiple layers—identity, network, compute, application, data, monitoring—so one control failure does not become total compromise.</p><p class="small"><strong>PO implication:</strong> avoid single-control product thinking.</p></div>
+    <div class="card"><h3>Zero Trust</h3><p>Verify explicitly, use least privilege, and assume breach.</p><p class="small"><strong>PO implication:</strong> identity, access context, segmentation, logging, and continuous evaluation matter across the lifecycle.</p></div>
+    <div class="card"><h3>Identity as a security perimeter</h3><p>Authentication proves identity; authorization determines what that identity may do.</p><p class="small"><strong>PO implication:</strong> human, workload, service, and agent identities require lifecycle ownership.</p></div>
+    <div class="card"><h3>Encryption & key management</h3><p>Protect data in transit and at rest, with controlled access to keys and secrets.</p><p class="small"><strong>PO implication:</strong> ask who owns secrets, keys, rotation, and privileged access.</p></div>
+    <div class="card"><h3>GRC</h3><p>Governance defines expectations; risk evaluates exposure; compliance provides evidence against obligations and standards.</p><p class="small"><strong>PO implication:</strong> a technical control needs an operating and evidence model.</p></div>
+  </div>
+  <h2>Identity concepts worth knowing</h2>
+  <p>Microsoft Entra ID, MFA, Conditional Access, RBAC, Privileged Identity Management, access reviews, and identity protection are foundational because many cloud/data/AI incidents begin with identity misuse rather than an isolated server vulnerability.</p>
+  <div class="callout warn"><strong>Study rule:</strong> know what each concept achieves and when it matters to a product decision. You do not need engineer-level configuration knowledge for the PO role.</div>
+</section>
+
+<section class="page" id="microsoft">
+  <div class="bookpart">Part I · Foundations</div><div class="kicker">Chapter 4</div><h1>The Microsoft Security Landscape — PO View</h1>
+  <p>Think in capabilities first and products second.</p>
+  <table><tr><th>Capability need</th><th>Microsoft area</th><th>PO question</th></tr>
+  <tr><td>Identity & privileged access</td><td>Microsoft Entra</td><td>Who can access what, under which conditions, and how is privilege governed?</td></tr>
+  <tr><td>Cloud posture & workload protection</td><td>Microsoft Defender for Cloud</td><td>What assets are covered, what is misconfigured, and which findings matter?</td></tr>
+  <tr><td>Threat protection across identities/endpoints/apps</td><td>Microsoft Defender XDR</td><td>How are signals correlated into incidents and actionable investigations?</td></tr>
+  <tr><td>SIEM / SOAR</td><td>Microsoft Sentinel</td><td>What telemetry must enter SecOps, how is it detected, and what can be automated?</td></tr>
+  <tr><td>Data protection & compliance</td><td>Microsoft Purview</td><td>Where is sensitive data, how is it classified/protected, and what evidence is required?</td></tr>
+  <tr><td>Infrastructure safeguards</td><td>Azure Firewall, WAF, DDoS Protection, NSGs, VNets, Bastion, Key Vault</td><td>Which preventive controls are required by architecture for this workload?</td></tr></table>
+  <h2>SC-900 coverage that matters here</h2>
+  <p>The handbook intentionally includes the SC-900 domains most relevant to this role: security concepts, Entra identity/access, Defender for Cloud/CSPM, Sentinel/SIEM/SOAR, Defender XDR awareness, and Purview concepts such as classification, sensitivity, DLP, compliance, audit, and insider-risk context.</p>
+  <div class="callout good"><strong>Product rule:</strong> “Implement Defender” is a technology initiative. “Continuously identify and remediate material cloud exposure” is a product capability.</div>
+</section>
+
+<section class="page" id="flows">
+  <div class="bookpart">Part I · Foundations</div><div class="kicker">Chapter 5</div><h1>Two Security Flows You Must Not Confuse</h1>
+  <div class="grid2">
+    <div class="card"><h3>Posture / Remediation Flow</h3><div class="flow">Find → Prioritize → Assign → Remediate → Validate → Close</div><p>Typical examples: public access, weak configuration, missing encryption, vulnerable workload, excessive permissions.</p><p><strong>Primary actors:</strong> security capability team, platform/workload owners, risk/GRC.</p></div>
+    <div class="card"><h3>Incident Response Flow</h3><div class="flow">Detect → Triage → Investigate → Contain → Eradicate → Recover → Learn</div><p>Typical examples: compromised identity, malicious execution, suspicious data access, active exfiltration.</p><p><strong>Primary actors:</strong> SOC/SecOps, incident responders, impacted platform/application teams.</p></div>
+  </div>
+  <div class="callout danger"><strong>Common mistake:</strong> sending every posture recommendation to the SOC. SOC should focus on threat detection and incidents; posture findings usually need a remediation operating model.</div>
+</section>
+
+<section class="page" id="step1">
+  <div class="bookpart">Part II · Build the Product</div><div class="kicker">Chapter 6</div><h1>Architecture Intent</h1>
+  <p>Understand why the capability exists before discussing implementation.</p>
+  <div class="grid2"><div class="card"><h3>What to learn</h3><ul><li>Risk/problem being addressed</li><li>Target state</li><li>Mandatory architecture decisions</li><li>Control objective</li><li>Scope and constraints</li><li>Deadline or regulatory driver</li></ul></div>
+  <div class="card"><h3>PO questions</h3><ul><li>What must become true?</li><li>What is fixed vs open?</li><li>Which assets/business processes matter most?</li><li>What would failure look like?</li><li>What evidence will demonstrate compliance?</li></ul></div></div>
+  <h2>Output: Capability Intent</h2>
+  <div class="callout good"><strong>Example</strong><br/>Capability: Data & AI Security Posture Management<br/>Problem: inconsistent visibility and remediation of cloud security exposures<br/>Outcome: material exposures are continuously identified, prioritized, assigned, and remediated<br/>Strategic technology: Microsoft Defender for Cloud</div>
+  <div class="memory"><strong>Do not:</strong> turn the architecture statement directly into backlog items. First translate direction into a product problem and measurable target state.</div>
+</section>
+
+<section class="page" id="step2">
+  <div class="bookpart">Part II · Build the Product</div><div class="kicker">Chapter 7</div><h1>Discovery</h1>
+  <p>Establish current state before committing to delivery.</p>
+  <div class="grid3">
+    <div class="card"><h3>Estate</h3><p>What assets, environments, identities, data, and workloads are in scope?</p></div>
+    <div class="card"><h3>Controls & tools</h3><p>What already exists? Where is coverage inconsistent or duplicated?</p></div>
+    <div class="card"><h3>Operating model</h3><p>Who detects, triages, owns, remediates, validates, and accepts exceptions?</p></div>
+    <div class="card"><h3>Personas</h3><p>Who consumes the capability and what decision/action do they need?</p></div>
+    <div class="card"><h3>Pain points</h3><p>Noise, ownership gaps, SLA gaps, weak metadata, manual steps, conflicting tools.</p></div>
+    <div class="card"><h3>Baseline</h3><p>Coverage, critical findings, finding age, ownership, SLA, exceptions, integration health.</p></div>
+  </div>
+  <h2>Discovery output</h2>
+  <div class="flow">Current State → Gaps → Risks → Users → Constraints → Baseline → Product Opportunity</div>
+  <div class="callout"><strong>Example insight:</strong> “The major gap is not Defender deployment. It is that findings do not consistently reach accountable owners with risk-based priority and a closure workflow.”</div>
+</section>
+
+<section class="page" id="step3">
+  <div class="bookpart">Part II · Build the Product</div><div class="kicker">Chapter 8</div><h1>Product Definition</h1>
+  <p>Convert the requirement into an enterprise capability with boundaries and outcomes.</p>
+  <table><tr><th>Field</th><th>Question</th><th>Example</th></tr>
+  <tr><td>Problem</td><td>What is failing today?</td><td>Material findings are not consistently prioritized or remediated.</td></tr>
+  <tr><td>Users</td><td>Who acts on the capability?</td><td>Security, SOC, platform teams, workload owners, GRC, leadership.</td></tr>
+  <tr><td>Outcome</td><td>What should become true?</td><td>Material exposures are remediated within agreed risk-based SLAs.</td></tr>
+  <tr><td>Scope</td><td>What is protected first?</td><td>Production Data & AI Azure estate, then broader environments.</td></tr>
+  <tr><td>Non-goals</td><td>What is explicitly excluded?</td><td>Full endpoint security, enterprise email protection, unrelated SaaS.</td></tr></table>
+  <h2>Reusable capability blocks</h2>
+  <p><span class="tag">Asset Discovery</span><span class="tag">Posture</span><span class="tag">Prioritization</span><span class="tag">Ownership</span><span class="tag">Remediation</span><span class="tag">Exceptions</span><span class="tag">SecOps Integration</span><span class="tag">Reporting</span><span class="tag">Automation</span><span class="tag">Lifecycle</span></p>
+  <div class="memory"><strong>PO test:</strong> if the product definition is only a vendor name, you have not defined the product yet.</div>
+</section>
+
+<section class="page" id="step4">
+  <div class="bookpart">Part II · Build the Product</div><div class="kicker">Chapter 9</div><h1>Solution Design</h1>
+  <p>The Solution Architect leads the technical design; the PO verifies that the design can deliver the product outcome.</p>
+  <div class="grid2"><div class="card"><h3>Architect leads</h3><ul><li>Reference architecture</li><li>Control patterns</li><li>Integrations</li><li>Technology selection</li><li>Security design trade-offs</li><li>Architecture compliance</li></ul></div>
+  <div class="card"><h3>PO challenges</h3><ul><li>Can it scale?</li><li>Can onboarding be automated?</li><li>How is asset ownership known?</li><li>How do findings become action?</li><li>How are exceptions represented?</li><li>Can metrics be extracted?</li><li>What fails operationally?</li></ul></div></div>
+  <h2>Typical architecture chain</h2>
+  <div class="flow">Azure / Data / AI Assets → Defender / Native Controls → Sentinel / Workflows → Remediation Teams → Risk & Reporting</div>
+  <div class="callout warn"><strong>Boundary:</strong> do not prescribe Terraform structure or detection syntax unless the architecture demands it. Ask whether the implementation supports the required outcome, scale, control, and maintainability.</div>
+</section>
+
+<section class="page" id="step5">
+  <div class="bookpart">Part II · Build the Product</div><div class="kicker">Chapter 10</div><h1>Prioritization</h1>
+  <p>Security says many things are critical. Product introduces transparent sequencing without weakening the target state.</p>
+  <div class="callout"><strong>Practical scoring lens</strong><br/>Risk × Coverage × Urgency × Value ÷ Effort</div>
+  <div class="grid2"><div class="card"><h3>Risk</h3><ul><li>Asset criticality</li><li>Severity and exploitability</li><li>External exposure</li><li>Data sensitivity</li><li>Privilege level</li><li>Regulatory consequence</li></ul></div>
+  <div class="card"><h3>Delivery context</h3><ul><li>Coverage gained</li><li>Audit/deadline urgency</li><li>Engineering effort</li><li>Dependencies</li><li>Migration/disruption risk</li><li>Operational cost</li></ul></div></div>
+  <h2>Outcome roadmap</h2>
+  <table><tr><th>Phase</th><th>Outcome</th><th>Examples</th></tr>
+  <tr><td>1. Visibility</td><td>Know assets and state</td><td>Inventory, onboarding, ownership metadata.</td></tr>
+  <tr><td>2. Prioritization</td><td>Know what matters</td><td>Criticality, sensitivity, contextual scoring.</td></tr>
+  <tr><td>3. Remediation</td><td>Get issues fixed</td><td>Workflow, SLA, escalation, exception path.</td></tr>
+  <tr><td>4. SecOps</td><td>Material threats reach SOC</td><td>Sentinel, enrichment, playbooks.</td></tr>
+  <tr><td>5. Optimization</td><td>Prevent and automate</td><td>Policy-as-code, auto-remediation, drift detection.</td></tr></table>
+  <div class="memory"><strong>Useful response to Architecture:</strong> “I agree with the enterprise target state. I am proposing risk-based sequencing so we reduce the most material exposure first.”</div>
+</section>
+
+<section class="page" id="step6">
+  <div class="bookpart">Part II · Build the Product</div><div class="kicker">Chapter 11</div><h1>Build</h1>
+  <p>The SME Engineer leads implementation. The PO keeps the work tied to outcomes, dependencies, acceptance, and sequencing.</p>
+  <div class="flow">Capability → Epic → Feature → Story / Task → Acceptance Criteria</div>
+  <h2>Example</h2>
+  <div class="callout good"><strong>Epic:</strong> Automated cloud security onboarding<br/><strong>Feature:</strong> Automatically onboard new production Data & AI subscriptions.<br/><strong>Outcome acceptance:</strong> a new in-scope subscription inherits required security controls, sends telemetry, appears in inventory, has ownership metadata, and is visible in operational reporting.</div>
+  <h2>PO build discipline</h2>
+  <ul class="check"><li>Keep architecture constraints visible.</li><li>Make dependencies explicit.</li><li>Separate product acceptance from engineering implementation detail.</li><li>Ensure operational support is designed during build, not after go-live.</li><li>Use demos to validate outcome, not only completed tasks.</li></ul>
+</section>
+
+<section class="page" id="step7">
+  <div class="bookpart">Part II · Build the Product</div><div class="kicker">Chapter 12</div><h1>Validate</h1>
+  <p>A security capability is not validated merely because the technology responds.</p>
+  <div class="grid2"><div class="card"><h3>Technical validation</h3><ul><li>Control enabled</li><li>Telemetry flows</li><li>Policies apply</li><li>API/integration works</li><li>Expected event or recommendation is generated</li></ul></div>
+  <div class="card"><h3>Product / security validation</h3><ul><li>Correct priority</li><li>Correct owner</li><li>Workflow initiated</li><li>SLA applied</li><li>Remediation validated</li><li>Evidence retained</li></ul></div></div>
+  <h2>Golden test</h2><div class="flow">Create controlled weakness → Detect → Prioritize → Assign → Remediate → Reassess → Close</div>
+  <div class="callout danger"><strong>Weak acceptance:</strong> “Defender generated the recommendation.”<br/><strong>Strong acceptance:</strong> “The complete operating model produced the expected security outcome.”</div>
+</section>
+
+<section class="page" id="step8">
+  <div class="bookpart">Part II · Build the Product</div><div class="kicker">Chapter 13</div><h1>Deploy & Adopt</h1>
+  <p>Deployment proves technology coverage. Adoption proves the organization can use the capability.</p>
+  <div class="grid2"><div class="card"><h3>Technical coverage</h3><p>% of in-scope assets onboarded, logging enabled, policy coverage, integration coverage.</p></div>
+  <div class="card"><h3>Operational adoption</h3><p>% of findings with owners, workflow usage, team participation, exception use.</p></div>
+  <div class="card"><h3>Security outcome</h3><p>% critical findings within SLA, reduction in recurring exposures, control effectiveness.</p></div>
+  <div class="card"><h3>Change enablement</h3><p>Onboarding guidance, communications, support route, migration pattern, training.</p></div></div>
+  <div class="memory"><strong>PO rule:</strong> “100% deployed” is not the finish line if nobody acts on the output.</div>
+</section>
+
+<section class="page" id="step9">
+  <div class="bookpart">Part III · Run the Product</div><div class="kicker">Chapter 14</div><h1>Operate / BAU</h1>
+  <p>Security products are long-lived operational capabilities. BAU belongs inside the product model.</p>
+  <div class="grid2"><div class="card"><h3>Engineering BAU</h3><ul><li>Configuration and upgrades</li><li>Health, performance, capacity</li><li>Tuning and false positives</li><li>Automation and integration support</li><li>Technical incidents and root cause fixes</li></ul></div>
+  <div class="card"><h3>Product BAU</h3><ul><li>Roadmap and prioritization</li><li>Coverage expansion</li><li>Exception trends</li><li>Adoption gaps</li><li>Vendor capability evaluation</li><li>Metrics and stakeholder reviews</li></ul></div></div>
+  <h2>Monthly product review</h2><div class="flow">Posture | Incidents | Remediation | Coverage | Exceptions | Platform Health | Roadmap</div>
+</section>
+
+<section class="page" id="step10">
+  <div class="bookpart">Part III · Run the Product</div><div class="kicker">Chapter 15</div><h1>Measure</h1>
+  <p>Use layers so technical implementation is not mistaken for risk reduction.</p>
+  <table><tr><th>Layer</th><th>Question</th><th>Examples</th></tr>
+  <tr><td>1. Platform health</td><td>Is the technology working?</td><td>Availability, failed integrations, telemetry completeness.</td></tr>
+  <tr><td>2. Coverage</td><td>Are we protecting the intended estate?</td><td>% assets monitored, % sensitive/critical assets covered.</td></tr>
+  <tr><td>3. Operational effectiveness</td><td>Are teams acting?</td><td>% assigned, MTTR, SLA adherence, overdue findings.</td></tr>
+  <tr><td>4. Security outcome</td><td>Is posture improving?</td><td>Critical exposures, recurrence, exploitable weaknesses, control failures.</td></tr>
+  <tr><td>5. Business risk</td><td>Is material risk reducing?</td><td>Assets above appetite, material exceptions, exposure trend, business-critical risk.</td></tr></table>
+  <h2>KPI vs KRI</h2><p><strong>KPI:</strong> tells you whether the product/process performs. <strong>KRI:</strong> tells you whether risk exposure is moving toward or beyond appetite.</p>
+  <div class="callout good"><strong>Example:</strong> KPI = 92% of critical findings remediated within SLA. KRI = 11 internet-facing critical assets remain above risk appetite.</div>
+</section>
+
+<section class="page" id="step11">
+  <div class="bookpart">Part III · Run the Product</div><div class="kicker">Chapter 16</div><h1>Improve / Retire</h1>
+  <p>Threats, platforms, controls, regulations, and vendor capabilities change. The product must evolve with them.</p>
+  <ul class="check"><li>Which findings create noise rather than decisions?</li><li>What can be automated or prevented earlier?</li><li>Which weaknesses keep recurring?</li><li>Which controls are ineffective?</li><li>Which new platforms or AI patterns are not covered?</li><li>What architecture standards changed?</li><li>What vendor capabilities can replace custom work?</li><li>What can be retired or rationalized?</li></ul>
+  <h2>Retirement signals</h2><p>Duplicate capability, strategic platform consolidation, unsupported technology, poor cost/value, stronger native control, or a changed architecture standard.</p>
+</section>
+
+<section class="page" id="decisions">
+  <div class="bookpart">Part III · Run the Product</div><div class="kicker">Chapter 17</div><h1>Decision Patterns You Will Reuse</h1>
+  <table><tr><th>Decision</th><th>Product question</th></tr>
+  <tr><td>Native tool vs specialist vendor</td><td>Does extra security value justify integration, cost, skills, and operational complexity?</td></tr>
+  <tr><td>Centralized vs federated remediation</td><td>What should security own centrally, and what must workload teams own?</td></tr>
+  <tr><td>Manual vs automated response</td><td>Is the action reliable and low-risk enough to automate?</td></tr>
+  <tr><td>Prevent vs detect</td><td>Can the unsafe condition be blocked safely, or must we observe and respond?</td></tr>
+  <tr><td>Broad rollout vs risk-based sequencing</td><td>Which sequence reduces the most material exposure fastest?</td></tr>
+  <tr><td>Mandatory control vs exception</td><td>What residual risk remains, who can accept it, and for how long?</td></tr>
+  <tr><td>Build vs configure</td><td>Is custom engineering creating differentiation or unnecessary technical debt?</td></tr></table>
+  <div class="memory"><strong>Your job:</strong> make the decision criteria visible. Architecture and Engineering provide technical evidence; Risk provides appetite/context; Product drives the decision toward an outcome.</div>
+</section>
+
+<section class="page" id="raci">
+  <div class="bookpart">Part III · Run the Product</div><div class="kicker">Chapter 18</div><h1>Capability-Level RACI</h1>
+  <p>Keep this at the capability level. Do not build bureaucracy around every engineering task.</p>
+  <table><tr><th>Activity</th><th>Enterprise Arch.</th><th>Solution Arch.</th><th>Product</th><th>SME Eng.</th><th>SOC</th><th>Workload Owner</th><th>GRC</th></tr>
+  <tr><td>Security strategy / target state</td><td>A/R</td><td>C</td><td>C</td><td>I</td><td>C</td><td>I</td><td>C</td></tr>
+  <tr><td>Architecture standards</td><td>A/R</td><td>C</td><td>C</td><td>C</td><td>I</td><td>I</td><td>C</td></tr>
+  <tr><td>Capability requirements & outcomes</td><td>C</td><td>C</td><td class="owner">A/R</td><td>C</td><td>C</td><td>C</td><td>C</td></tr>
+  <tr><td>Product roadmap & prioritization</td><td>C</td><td>C</td><td class="owner">A/R</td><td>C</td><td>C</td><td>C</td><td>I</td></tr>
+  <tr><td>Solution architecture</td><td>C</td><td class="owner">A/R</td><td>C</td><td>C</td><td>C</td><td>C</td><td>I</td></tr>
+  <tr><td>Technical design / implementation</td><td>I</td><td>A</td><td>C</td><td class="owner">R</td><td>C</td><td>C</td><td>I</td></tr>
+  <tr><td>Security platform BAU</td><td>I</td><td>C</td><td class="owner">A</td><td class="owner">R</td><td>C</td><td>I</td><td>I</td></tr>
+  <tr><td>Posture remediation</td><td>I</td><td>C</td><td>C</td><td>C</td><td>I</td><td class="owner">A/R</td><td>I</td></tr>
+  <tr><td>Threat incident response</td><td>I</td><td>C</td><td>I</td><td>C</td><td class="owner">A/R</td><td>C</td><td>I</td></tr>
+  <tr><td>Risk exception / acceptance</td><td>C</td><td>C</td><td>C</td><td>I</td><td>I</td><td>R</td><td class="owner">A</td></tr>
+  <tr><td>Product acceptance</td><td>C</td><td>C</td><td class="owner">A/R</td><td>C</td><td>C</td><td>C</td><td>I</td></tr>
+  <tr><td>Metrics & product review</td><td>C</td><td>C</td><td class="owner">A/R</td><td>C</td><td>C</td><td>C</td><td>C</td></tr></table>
+  <p class="small">R = Responsible · A = Accountable · C = Consulted · I = Informed. Exact ownership can vary by organization; validate this during discovery.</p>
+</section>
+
+<section class="page" id="case">
+  <div class="bookpart">Part IV · Worked Case</div><div class="kicker">Chapter 19</div><h1>Defender for Cloud — End-to-End Case</h1>
+  <p>Use this case to connect every chapter into one operating story.</p>
+  <table><tr><th>Lifecycle point</th><th>What happens</th><th>PO contribution</th></tr>
+  <tr><td>Architecture intent</td><td>Defender for Cloud becomes the strategic posture layer for Azure Data & AI.</td><td>Clarify risk, target state, control objective, scope, deadline.</td></tr>
+  <tr><td>Discovery</td><td>80 subscriptions, inconsistent coverage, poor tagging, unclear ownership, existing findings largely unmanaged.</td><td>Frame the actual gap as posture + ownership + remediation, not tool rollout alone.</td></tr>
+  <tr><td>Product definition</td><td>Data & AI Security Posture Management capability.</td><td>Define users, outcomes, scope, non-goals, capability blocks.</td></tr>
+  <tr><td>Solution design</td><td>Defender CSPM + policies + Sentinel for material threats + workflow integration + reporting.</td><td>Challenge scalability, automation, ownership metadata, exception handling, metrics.</td></tr>
+  <tr><td>Prioritization</td><td>Start with production, sensitive, internet-exposed workloads.</td><td>Use risk-based sequencing while keeping enterprise target state intact.</td></tr>
+  <tr><td>Build</td><td>Automated onboarding, baseline policies, ownership mapping, remediation workflow.</td><td>Shape epics and outcome-based acceptance.</td></tr>
+  <tr><td>Validate</td><td>Test a controlled public-access misconfiguration.</td><td>Validate the entire detect-to-close workflow.</td></tr>
+  <tr><td>Deploy/adopt</td><td>Roll out in waves, train owners, establish escalation and exceptions.</td><td>Measure adoption separately from deployment.</td></tr>
+  <tr><td>Operate</td><td>Tune findings, onboard new workloads, support incidents, maintain baselines.</td><td>Run product review and prioritize improvements.</td></tr>
+  <tr><td>Measure</td><td>Coverage rises; critical finding age falls; fewer assets above appetite.</td><td>Report product effectiveness and risk reduction.</td></tr></table>
+  <h2>The finding</h2>
+  <div class="callout danger"><strong>Defender finding:</strong> Public network access is enabled on a storage account containing sensitive Quality data.</div>
+  <div class="flow">Defender detects → Context raises priority → Owner identified → Remediation assigned → Private access implemented → Defender reassesses → Finding closes</div>
+  <p>If remediation would break a legacy workload, the path becomes: <strong>remediate, phase migration, implement compensating control, or seek a time-bound risk exception</strong>. That is a product/operating-model decision involving Architecture, Engineering, the workload owner, and Risk.</p>
+  <div class="memory"><strong>The lesson:</strong> the product is not Defender. The product is the enterprise capability that turns security evidence into controlled action and reduced risk.</div>
+</section>
+
+<section class="page" id="checklist">
+  <div class="bookpart">Part V · Field Guide</div><div class="kicker">Chapter 20</div><h1>PO Master Checklist</h1>
+  <p>Use this whenever a new request or architecture decision reaches the product.</p>
+  <ol>
+    <li><strong>Why?</strong> What risk or problem are we solving?</li>
+    <li><strong>What?</strong> What security capability should exist?</li>
+    <li><strong>Who?</strong> Who consumes it, acts on it, and owns remediation?</li>
+    <li><strong>Where?</strong> Which assets, platforms, environments, data, and identities are in scope?</li>
+    <li><strong>Controls?</strong> What must be prevented, detected, governed, or evidenced?</li>
+    <li><strong>How?</strong> What architecture and technology enable the outcome?</li>
+    <li><strong>Priority?</strong> What sequence reduces the most material risk first?</li>
+    <li><strong>Delivery?</strong> What capabilities, epics, dependencies, and engineering work are needed?</li>
+    <li><strong>Acceptance?</strong> How do we prove the complete security outcome works?</li>
+    <li><strong>Operations?</strong> Who runs, supports, remediates, escalates, and accepts exceptions?</li>
+    <li><strong>Measurement?</strong> How do we know coverage, effectiveness, and risk are improving?</li>
+    <li><strong>Improvement?</strong> What gets tuned, automated, expanded, or retired next?</li>
+  </ol>
+  <div class="memory"><strong>Fast mental loop:</strong> Risk → Capability → Owner → Control → Delivery → Evidence → Outcome.</div>
+</section>
+
+<section class="page" id="framework">
+  <div class="bookpart">Part V · Field Guide</div><div class="kicker">Chapter 21</div><h1>The One-Page Security Product Framework</h1>
+  <p>Maintain this view for every major Cloud, Data & AI security capability.</p>
+  <table><tr><th>Field</th><th>What to capture</th></tr>
+  <tr><td>Problem / Risk</td><td>Why the capability exists and what harm it reduces.</td></tr>
+  <tr><td>Architecture Intent</td><td>Target state, standards, mandatory constraints.</td></tr>
+  <tr><td>Users</td><td>Who consumes outputs and what action/decision they need.</td></tr>
+  <tr><td>Assets / Scope</td><td>Platforms, environments, identities, data, workload criticality.</td></tr>
+  <tr><td>Control Outcomes</td><td>What must be prevented, detected, governed, or evidenced.</td></tr>
+  <tr><td>Technology</td><td>Platforms and integrations enabling the capability.</td></tr>
+  <tr><td>Operating Model</td><td>Who detects → triages → remediates → validates → accepts.</td></tr>
+  <tr><td>Roadmap</td><td>Risk-based phases and desired outcomes.</td></tr>
+  <tr><td>KPIs / KRIs</td><td>Platform, coverage, operation, security, business risk.</td></tr>
+  <tr><td>BAU Ownership</td><td>Support, engineering, remediation, exception, incident ownership.</td></tr>
+  <tr><td>Dependencies</td><td>Architecture, platform, data, identity, SOC, vendor, GRC dependencies.</td></tr>
+  <tr><td>Lifecycle Status</td><td>Discover / Design / Build / Pilot / Scale / BAU / Improve / Retire.</td></tr></table>
+  <div class="callout good"><strong>Works for:</strong> CSPM, workload protection, DLP/DSPM, identity security, vulnerability management, secrets, logging, AI security, agent security, secure AI pipelines, and future tools.</div>
+</section>
+
+<section class="page" id="depth">
+  <div class="bookpart">Part V · Field Guide</div><div class="kicker">Chapter 22</div><h1>What the PO Should Learn Deeply vs Recognize</h1>
+  <div class="grid2"><div class="card"><h3>Learn deeply</h3><ul><li>Risk vs finding vs incident</li><li>Zero Trust and least privilege</li><li>Identity and access fundamentals</li><li>Cloud posture and vulnerability lifecycle</li><li>Posture vs incident operating models</li><li>Control ownership and exceptions</li><li>Security KPIs/KRIs</li><li>Defender / Sentinel / Entra / Purview capability boundaries</li><li>Product lifecycle and risk-based prioritization</li></ul></div>
+  <div class="card"><h3>Working knowledge is enough</h3><ul><li>Terraform implementation patterns</li><li>KQL query syntax</li><li>Detection rule engineering</li><li>Detailed network configuration</li><li>Exploit mechanics</li><li>Forensic procedures</li><li>Model-level adversarial techniques</li><li>Vendor-specific configuration depth</li></ul></div></div>
+  <h2>Ask the expert, but understand the answer</h2>
+  <table><tr><th>Topic</th><th>Primary expert</th><th>Your PO responsibility</th></tr>
+  <tr><td>Enterprise standard</td><td>Enterprise Architect</td><td>Understand intent, challenge delivery implications.</td></tr>
+  <tr><td>Technical design</td><td>Solution Architect</td><td>Ensure it supports outcomes, scale, users, operations, metrics.</td></tr>
+  <tr><td>Implementation detail</td><td>SME Engineer</td><td>Prioritize work, define acceptance, remove blockers, protect maintainability.</td></tr>
+  <tr><td>Incident handling</td><td>SOC / SecOps</td><td>Ensure integration, ownership, workflow, feedback loop.</td></tr>
+  <tr><td>Risk acceptance</td><td>GRC / Risk Owner</td><td>Ensure exceptions are visible, time-bound, governed, measured.</td></tr></table>
+  <div class="memory"><strong>Final principle:</strong> You are not trying to become the unicorn who does Architecture + Engineering + SOC + Product. You are becoming the product leader who can make all four work as one security capability.</div>
+  <div class="footer">Use this handbook as a study loop: learn the foundations → rehearse the lifecycle → run the Defender case → use the checklist until the questions become automatic.</div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
